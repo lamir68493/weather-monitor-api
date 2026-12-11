@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "Weather Monitor API — Manual QA",
+    "description": "Starter collection. Set baseUrl before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "city",
+      "value": "Poltava"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Weather — Poltava",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city={{city}}"
+      }
+    },
+    {
+      "name": "Weather — Kyiv",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=Kyiv"
+      }
+    },
+    {
+      "name": "Weather — London",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=London"
+      }
+    },
+    {
+      "name": "Weather — missing city",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather"
+      }
+    },
+    {
+      "name": "Weather — unknown city",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/weather?city=ThisCityDoesNotExist12345"
+      }
+    },
+    {
+      "name": "Reports — default",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports"
+      }
+    },
+    {
+      "name": "Reports — page 1 limit 2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports?page=1&limit=2"
+      }
+    },
+    {
+      "name": "Reports — invalid page",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports?page=0&limit=2"
+      }
+    },
+    {
+      "name": "Create report — valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Poltava\",\n  \"type\": \"incorrect_data\",\n  \"message\": \"Температура не відповідає іншому джерелу.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/reports"
+      }
+    },
+    {
+      "name": "Create report — empty message (negative test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Poltava\",\n  \"type\": \"incorrect_data\",\n  \"message\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/reports"
+      }
+    },
+    {
+      "name": "Create report — missing city",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"incorrect_data\",\n  \"message\": \"Test message\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/reports"
+      }
+    },
+    {
+      "name": "Create report — invalid type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"city\": \"Poltava\",\n  \"type\": \"unknown\",\n  \"message\": \"Test message\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/reports"
+      }
+    }
+  ]
+}
